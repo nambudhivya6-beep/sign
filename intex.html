@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignGen AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">SignGen <span>AI</span></div>
+
+    <nav>
+        <button onclick="showPage('home')">Home</button>
+        <button onclick="showPage('about')">About</button>
+        <button onclick="showPage('dashboard')">Dashboard</button>
+        <button class="login-btn" onclick="showPage('login')">Login</button>
+    </nav>
+</header>
+
+<!-- HOME PAGE -->
+<section id="home" class="page active">
+    <div class="hero">
+        <div class="hero-text">
+            <h5>AI POWERED ACCESSIBILITY</h5>
+            <h1>Every Video.<br>
+                Every Voice.<br>
+                <span>Everyone Included.</span>
+            </h1>
+
+            <p>
+                SignGen AI converts spoken content in social media
+                videos into sign language interpretation to support
+                deaf and hard-of-hearing users.
+            </p>
+
+            <button class="main-btn"
+                onclick="showPage('login')">
+                Get Started →
+            </button>
+
+            <button class="outline-btn"
+                onclick="showPage('about')">
+                Learn More
+            </button>
+        </div>
+
+        <div class="hero-image">
+            <div class="illustration">
+                <div class="hand">🤟</div>
+                <h2>SignGen AI</h2>
+                <p>AI Sign Language Interpretation</p>
+                <div class="video-box">▶ Video Preview</div>
+                <div class="output-box">
+                    Sign Language Output
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LOGIN PAGE -->
+<section id="login" class="page">
+    <div class="login-container">
+        <h1>Welcome Back!</h1>
+        <p>Login to your SignGen AI account</p>
+
+        <form id="loginForm">
+            <label>Email Address</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                placeholder="Enter your password" required>
+
+            <button type="submit" class="main-btn full">
+                Login
+            </button>
+        </form>
+
+        <p class="back-link" onclick="showPage('home')">
+            ← Back to Home
+        </p>
+    </div>
+</section>
+
+<!-- DASHBOARD PAGE -->
+<section id="dashboard" class="page">
+    <div class="heading">
+        <h1>Dashboard</h1>
+        <p>Welcome to SignGen AI</p>
+    </div>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <div class="card-icon">🎥</div>
+            <h3>Video Upload</h3>
+            <p>Upload your social media videos.</p>
+            <button onclick="showPage('upload')">
+                Upload Video
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🧠</div>
+            <h3>AI Processing</h3>
+            <p>Speech recognition and language processing.</p>
+            <button onclick="showPage('upload')">
+                Start Processing
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🤟</div>
+            <h3>Sign Language</h3>
+            <p>View the sign language interpretation panel.</p>
+            <button onclick="showPage('upload')">
+                View Translation
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- VIDEO UPLOAD PAGE -->
+<section id="upload" class="page">
+    <div class="heading">
+        <h1>Upload Your Video</h1>
+        <p>Select a video to start interpretation.</p>
+    </div>
+
+    <div class="upload-container">
+        <div class="upload-icon">⬆</div>
+        <h2>Upload Social Media Video</h2>
+        <p>Choose MP4, WebM or MOV video format.</p>
+
+        <input type="file" id="videoFile" accept="video/*">
+
+        <button class="main-btn"
+            onclick="document.getElementById('videoFile').click()">
+            Choose Video
+        </button>
+
+        <p id="fileName">No video selected</p>
+
+        <button class="main-btn full" id="processBtn" disabled>
+            Continue to Translation →
+        </button>
+    </div>
+
+    <button class="outline-btn back-btn"
+        onclick="showPage('dashboard')">
+        ← Back to Dashboard
+    </button>
+</section>
+
+<!-- TRANSLATION PAGE -->
+<section id="translation" class="page">
+    <div class="heading">
+        <h1>Video Interpretation</h1>
+        <p>Video preview and sign language output.</p>
+    </div>
+
+    <div class="translation-container">
+
+        <div class="translation-card">
+            <h2>Original Video</h2>
+            <video id="videoPreview" controls></video>
+            <p id="videoTitle"></p>
+        </div>
+
+        <div class="translation-card">
+            <h2>Speech Transcript</h2>
+
+            <div class="transcript">
+                Your video transcript will appear here
+                after connecting the Whisper AI backend.
+            </div>
+
+            <h2>Sign Language Output</h2>
+
+            <div class="sign-output">
+                <div class="hand">🤟</div>
+                <div>
+                    <h3>Sign Interpretation</h3>
+                    <p>
+                        Sign language animation will appear
+                        here after connecting the AI model.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="info">
+        Frontend demonstration: Real AI translation
+        requires the Python backend and trained models.
+    </p>
+
+    <button class="outline-btn"
+        onclick="showPage('dashboard')">
+        ← Dashboard
+    </button>
+</section>
+
+<!-- ABOUT PAGE -->
+<section id="about" class="page">
+    <div class="about-container">
+        <h5>ABOUT OUR PROJECT</h5>
+        <h1>Making Digital Content<br>
+            <span>Accessible for Everyone</span>
+        </h1>
+
+        <p>
+            SignGen AI is an AI-based web application designed
+            to improve accessibility for deaf and hard-of-hearing
+            people. It aims to convert spoken content from social
+            media videos into sign language interpretation.
+        </p>
+
+        <h2>Technologies Used</h2>
+
+        <div class="technology">
+            <span>Python</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>JavaScript</span>
+            <span>CNN</span>
+            <span>Whisper AI</span>
+            <span>NLP</span>
+            <span>Transformer</span>
+            <span>MySQL</span>
+            <span>Flask</span>
+        </div>
+
+        <button class="main-btn"
+            onclick="showPage('dashboard')">
+            Go to Dashboard
+        </button>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 SignGen AI | AI-Powered Sign Language Interpretation</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
